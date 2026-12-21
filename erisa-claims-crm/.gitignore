@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+claims.db
+test.db
+*.db
+node_modules/
+frontend/dist/
+.DS_Store
+.venv/

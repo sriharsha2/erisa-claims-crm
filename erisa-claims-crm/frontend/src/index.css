@@ -1,0 +1,152 @@
+/* Plain, calm styling for people who use this all day. No design system,
+   just readable type, clear primary actions and colour used sparingly:
+   red only means "deadline trouble". */
+
+:root {
+  --ink: #1a2332;
+  --muted: #5b6b7f;
+  --line: #dfe5ec;
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #14532d;
+  --accent-ink: #ffffff;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warn: #b54708;
+  --warn-bg: #fffaeb;
+  --ok-bg: #ecfdf3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+a { color: var(--accent); }
+
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 52px;
+}
+.topbar .brand { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.topbar .brand span { font-weight: 400; opacity: 0.75; }
+.topbar nav { display: flex; gap: 4px; flex: 1; }
+.topbar nav a {
+  color: #d0d7e2;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.topbar nav a.active, .topbar nav a:hover { background: #2a3648; color: #fff; }
+.topbar .who { font-size: 13px; opacity: 0.85; white-space: nowrap; }
+.topbar button.linklike {
+  background: none; border: none; color: #d0d7e2; cursor: pointer;
+  font-size: 13px; padding: 6px 8px;
+}
+.topbar button.linklike:hover { color: #fff; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 24px 20px 64px; }
+.page h1 { font-size: 22px; margin: 0 0 4px; }
+.page .lede { color: var(--muted); margin: 0 0 20px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 800px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.stat .label { font-size: 13px; color: var(--muted); }
+.stat .value { font-size: 24px; font-weight: 700; margin-top: 2px; }
+.stat .sub { font-size: 13px; color: var(--muted); }
+.stat.danger .value { color: var(--danger); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:hover { background: #f8fafc; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.pill {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.pill-New { background: #eff4ff; color: #1849a9; }
+.pill-InReview { background: #fffaeb; color: #b54708; }
+.pill-Appealed { background: #f4ebff; color: #6941c6; }
+.pill-Paid { background: #ecfdf3; color: #027a48; }
+.pill-DeniedFinal { background: #fef3f2; color: #b42318; }
+
+.deadline { font-weight: 600; }
+.deadline.overdue { color: var(--danger); }
+.deadline.soon { color: var(--warn); }
+.deadline.none { color: var(--muted); font-weight: 400; }
+
+button {
+  font: inherit; cursor: pointer;
+  border-radius: 7px; border: 1px solid var(--line);
+  background: #fff; padding: 7px 14px;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.primary:disabled, button:disabled { opacity: 0.55; cursor: default; }
+button.danger { border-color: var(--danger); color: var(--danger); }
+
+input, select, textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 7px; width: 100%; background: #fff;
+}
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.form-row { margin-bottom: 12px; }
+.form-row.inline { display: flex; gap: 12px; }
+.form-row.inline > div { flex: 1; }
+
+.notice {
+  border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  background: #fff; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px;
+}
+.notice.error { border-left-color: var(--danger); background: var(--danger-bg); }
+.notice.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.mono { font-variant-numeric: tabular-nums; }
+
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 8px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar-col .blabel { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: none; }
+.timeline .meta { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+.correction {
+  background: var(--warn-bg); border: 1px solid #fedf89;
+  border-radius: 7px; padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.correction del { color: var(--muted); }
+
+.login-wrap { max-width: 420px; margin: 80px auto 0; }
+.login-wrap .card { padding: 28px; }
+.login-wrap h1 { margin-bottom: 4px; }
+.demo-creds { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 16px; }
+.demo-creds code { background: #e8edf2; padding: 1px 5px; border-radius: 4px; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.toolbar input, .toolbar select { width: auto; }
+.toolbar .spacer { flex: 1; }
